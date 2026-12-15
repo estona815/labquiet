@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-efbvEHPy3R+vRkcPYuOXAvjC/Gqz6bsLLwxKLJ3lu4w=' 'sha256-AAFy2nnkTbRFAbesm2zmkuUqoVCnDmqiczWmpBjrNJo='; style-src 'self' 'unsafe-inline' file:; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<title>LabQuiet — campus computer lab forecast</title>
+<style>:root{color-scheme:light;--ink:#17362e;--muted:#4f655d;--line:#c8d3c9;--paper:#f6f7f0;--green:#164e3f;--accent:#d2ec8b;font-family:"DM Sans","Avenir Next",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}header{height:73px;padding:0 max(5vw,22px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fbfcf6}.rail,.brand,.intro,.panel-head,.actions,.legend{display:flex;align-items:center}.rail{gap:26px}.brand{gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:25px;letter-spacing:-1.1px}.logo{font-size:23px;width:34px;height:34px;border-radius:8px;background:var(--green);color:var(--accent);text-align:center;line-height:34px}.context{border-left:1px solid var(--line);padding-left:23px;color:var(--muted);font-size:14px}button,textarea{font:inherit}button{cursor:pointer}header button,.actions button{background:#fbfcf6;color:var(--ink);border:1px solid #84998c;padding:9px 16px;border-radius:8px;font-weight:650}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #965821;outline-offset:3px}main{max-width:1280px;margin:auto;padding:45px max(5vw,22px) 26px}.intro,.panel-head{justify-content:space-between;gap:16px;align-items:flex-start}.intro{margin-bottom:31px}.eyebrow{font:650 11px/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 9px;color:#486254}h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.07em;line-height:1.02;font-weight:680}h2{font-size:25px;letter-spacing:-1.15px;line-height:1.16}.subtitle,.panel-head p,.validation p:not(.eyebrow),.method p,dialog>p:not(.eyebrow){color:var(--muted);line-height:1.45}.subtitle{margin-top:12px;font-size:17px}.sample,.capacity{white-space:nowrap;font-size:12px;line-height:18px;border:1px solid var(--line);border-radius:20px;padding:5px 11px}.sample{margin-top:5px;background:#eff3e1}.layout{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(230px,.8fr);gap:17px}.panel,.validation{border:1px solid var(--line);border-radius:16px;background:#fcfdf8}.map{padding:25px 23px 18px}.panel-head p{font-size:14px;margin-top:6px}.capacity{background:#f2f5eb;padding:3px 9px}.tablebox{margin-top:18px}table{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}th{font-size:12px;color:#4f6458;line-height:24px;font-weight:650}thead th:first-child,tbody th{text-align:left;width:53px}tbody th{font:600 13px/1.4 "IBM Plex Mono",Menlo,monospace}td{padding:0}.slot{width:100%;height:45px;border:1px solid transparent;border-radius:7px;font:650 16px "IBM Plex Mono",Menlo,monospace;color:var(--ink);background:#e9eddf}.slot.selected{outline:2px solid #17362e;outline-offset:1px}.legend{justify-content:flex-end;gap:9px;margin:10px 5px 0;color:var(--muted);font-size:11px}.legend i{width:95px;height:7px;border-radius:5px;background:linear-gradient(to right,#eedfc2,#e7ecd4,#a0c582,#335f4d)}.detail{background:#183e32;color:#f4f7ed;border-color:#183e32;padding:25px}.detail .eyebrow{color:#bed4ad}.detail h2{font-size:26px}.big{font-size:75px;letter-spacing:-6px;font-weight:630;line-height:1.05;margin-top:15px;color:#e4f8ad}.detail #unit,.detail #reason{font-size:13px;line-height:1.46;color:#d5e2d2}.ruler{height:8px;border-radius:8px;overflow:hidden;background:#3c5e50;margin:18px 0 16px}.ruler i{display:block;height:100%;background:#c8e896}.detail dl{font-size:12px;margin:0}.detail dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #49675b}.detail dd{font-weight:700;margin:0}.detail #reason{margin-top:13px}.validation{margin-top:17px;padding:21px 25px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;align-items:center}.validation h2{font-size:23px}.validation p:not(.eyebrow){margin-top:5px;font-size:13px}.metric{padding-left:21px;border-left:1px solid var(--line);display:flex;flex-direction:column}.metric span,.metric small{font-size:12px;color:var(--muted)}.metric strong{font-size:35px;letter-spacing:-1.8px;line-height:1.2}.method{margin-top:16px;color:var(--muted);font-size:13px}.method summary{cursor:pointer}.method p{max-width:86ch;margin-top:8px}dialog{border:1px solid var(--line);border-radius:16px;padding:28px;width:min(510px,94vw);color:var(--ink);background:#fcfdf8}dialog::backdrop{background:#102c2580}dialog .close{position:absolute;top:11px;right:14px;border:0;background:none;font-size:26px;color:var(--ink)}dialog h2{margin-bottom:8px}dialog label{display:block;font-weight:650;font-size:13px;margin:18px 0 5px}textarea{width:100%;font:12px/1.5 Menlo,monospace;border:1px solid #94a497;border-radius:7px;padding:9px}.hint,#error{font-size:12px;margin:6px 0}.actions{justify-content:space-between;margin-top:14px}.actions .apply{background:var(--green);color:white}#error{color:#9a3320;font-weight:650}
+@media(max-width:760px){header{height:61px}.context{display:none}main{padding:28px 15px 20px}.intro{flex-wrap:wrap;gap:4px;margin-bottom:20px}.subtitle{font-size:15px}.sample{font-size:11px}.layout{grid-template-columns:1fr}.map,.detail{padding:16px}.panel-head h2{font-size:21px}.panel-head p{font-size:12px}.capacity{font-size:10px}table{border-spacing:3px}thead th:first-child,tbody th{width:39px}th,tbody th{font-size:11px}.slot{height:40px;font-size:13px}.detail h2{font-size:22px}.big{font-size:51px;margin-top:6px}.validation{padding:17px;grid-template-columns:1fr 1fr;gap:12px}.validation>div:first-child{grid-column:1/-1}.metric{padding-left:12px}.metric strong{font-size:29px}}
+</style>
+<body>
+<header><div class="rail"><a href="#forecast" class="brand"><span class="logo" aria-hidden="true">▥</span> LabQuiet</a><span class="context">Portfolio edition</span></div><button id="load">Load counts</button></header>
+<main id="forecast">
+  <div class="intro"><div><p class="eyebrow" id="period"></p><h1>Find a quieter hour.</h1><p class="subtitle">Compare expected open seats using anonymous room counts.</p></div><span class="sample" id="dataset"></span></div>
+  <div class="layout"><section class="panel map"><div class="panel-head"><div><h2>Weekly seat map</h2><p>Expected open seats by weekday and local time.</p></div><span id="capacity" class="capacity"></span></div>
+    <div class="tablebox"><table><thead><tr><th scope="col">Time</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th></tr></thead><tbody id="slots"></tbody></table></div>
+    <div class="legend"><span>Fewer seats</span><i></i><span>More seats</span></div>
+  </section>
+  <section class="panel detail" aria-live="polite"><p class="eyebrow">Selected time</p><h2 id="selected"></h2><p class="big" id="free"></p><p id="unit"></p><div class="ruler" aria-hidden="true"><i id="fill"></i></div><dl><div><dt>Prior observations</dt><dd id="support"></dd></div><div><dt>After error allowance</dt><dd id="cautious"></dd></div></dl><p id="reason"></p></section></div>
+  <section class="validation"><div><p class="eyebrow">Past performance</p><h2>Backtest</h2><p id="evaluation"></p></div><div class="metric"><span>Slot model</span><strong id="mae"></strong><small>mean error · seats</small></div><div class="metric"><span>Hour-only baseline</span><strong id="baseline"></strong><small>mean error · seats</small></div></section>
+  <details class="method"><summary>How the forecast is calculated</summary><p>Counts from the same weekday and hour are averaged with two observations’ weight on the hour’s overall mean. Each forecast needs three previous observations in its slot. The baseline sees the hour alone. The backtest trains on previous weeks and evaluates whole later weeks. Its sample size counts only slots both methods can score.</p><p>The error allowance subtracts the historical 80th percentile of absolute seat errors and rounds down. This descriptive margin requires 20 scored observations. It does not guarantee a seat. Holidays, changes in schedules and incomplete counts can shift demand.</p></details>
+<section class="method"><h2>Would a simpler forecast work?</h2>
+<p>On 60 held-out synthetic observations from the built-in example, the plain weekday-and-hour average had the lowest mean absolute error. Smaller errors are better.</p>
+<ul><li>Same weekday and hour · 1.48 seats</li><li>LabQuiet · 1.79 seats</li><li>Hour alone · 3.27 seats</li></ul>
+<p>Pooling observations across weekdays weakened the result here. These fixed values describe the demo only. A campus pilot would need fresh counts and a comparison against the simpler forecast.</p>
+<p>Offline portfolio edition after Devpost submission. The forecasting model is unchanged. This edition adds the comparison and clears the input field on close. Developed with OpenAI Codex.</p></section></main>
+<dialog id="import"><form method="dialog"><button class="close" aria-label="Close">×</button></form><p class="eyebrow">Local input</p><h2>Load room counts</h2><p>Use one room with fixed capacity. Enter one anonymous count per day and time. Applied counts remain in this tab until you choose Use demo or reload. Closing discards edits.</p><label for="csv">Counts (CSV)</label><textarea id="csv" autocomplete="off" spellcheck="false" rows="9"></textarea><p class="hint">Weekdays at 09, 11, 13 or 15. Choose three or more weeks for forecasts.</p><p role="alert" id="error"></p><div class="actions"><button id="demo">Use demo</button><button class="apply" id="apply">Apply counts</button></div></dialog>
+<script>/* LabQuiet. Counts only; no network, accounts, or storage. */
+(function () {
+  "use strict";
+  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  const HOURS = [9, 11, 13, 15];
+  const DAY = 86400000;
+  const mean = values => values.reduce((a,b) => a+b,0) / values.length;
+  const dateText = timestamp => new Date(timestamp).toISOString().slice(0,10);
+
+  function parse(csv) {
+    const lines = csv.trim().split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (lines[0] !== "date,hour,occupied,capacity") throw Error("Use the header date,hour,occupied,capacity.");
+    if (lines.length < 2 || lines.length > 5001) throw Error("Provide 1 to 5,000 observation rows.");
+    const seen = new Set();
+    let roomCapacity;
+    const rows = lines.slice(1).map((line, index) => {
+      const cells = line.split(",").map(s => s.trim());
+      function fail(message) { throw Error("Row " + (index + 2) + ": " + message); }
+      if (cells.length !== 4 || !/^\d{4}-\d\d-\d\d$/.test(cells[0])
+          || !cells.slice(1).every(c => /^\d+$/.test(c))) fail("Expected YYYY-MM-DD and three whole numbers.");
+      const timestamp = Date.parse(cells[0] + "T00:00:00Z");
+      if (!Number.isFinite(timestamp) || dateText(timestamp) !== cells[0]) fail("Invalid calendar date.");
+      const weekday = (new Date(timestamp).getUTCDay() + 6) % 7;
+      const [hour, occupied, capacity] = cells.slice(1).map(Number);
+      if (weekday > 4 || !HOURS.includes(hour)) fail("Use weekdays at 09, 11, 13 or 15 local time.");
+      if (capacity < 1 || capacity > 500 || occupied > capacity) fail("Counts must fit a room of 1–500 seats.");
+      if (roomCapacity !== undefined && roomCapacity !== capacity) fail("Use a single room with fixed capacity.");
+      roomCapacity = capacity;
+      const key = timestamp + ":" + hour;
+      if (seen.has(key)) fail("Duplicate date and hour. Keep one count per time slot.");
+      seen.add(key);
+      return {timestamp, weekday, hour, occupied, capacity, week:timestamp - weekday * DAY};
+    });
+    return rows.sort((a,b) => a.timestamp-b.timestamp || a.hour-b.hour);
+  }
+
+  function fit(rows) {
+    const slots = new Map(), hours = new Map();
+    for (const row of rows) {
+      const slot = row.weekday + ":" + row.hour;
+      if (!slots.has(slot)) slots.set(slot, []);
+      if (!hours.has(row.hour)) hours.set(row.hour, []);
+      slots.get(slot).push(row.occupied);
+      hours.get(row.hour).push(row.occupied);
+    }
+    return (weekday, hour) => {
+      const values = slots.get(weekday + ":" + hour) || [];
+      if (values.length < 3) return {count:values.length, occupied:null};
+      const prior = mean(hours.get(hour));
+      return {count:values.length, occupied:(values.length * mean(values) + 2 * prior) / (values.length + 2), prior};
+    };
+  }
+
+  function analyze(rows) {
+    const weeks = [...new Set(rows.map(r => r.week))].sort((a,b) => a-b);
+    const residuals = [], baseline = [];
+    // All observations from a held-out week stay together; its counts cannot influence predictions.
+    for (const week of weeks) {
+      const training = rows.filter(r => r.week < week);
+      const predict = fit(training);
+      for (const row of rows.filter(r => r.week === week)) {
+        const prediction = predict(row.weekday, row.hour);
+        if (prediction.occupied === null) continue;
+        residuals.push(Math.abs(prediction.occupied - row.occupied));
+        baseline.push(Math.abs(prediction.prior - row.occupied));
+      }
+    }
+    const sorted = [...residuals].sort((a,b) => a-b);
+    const error80 = sorted.length >= 20 ? sorted[Math.ceil(.8 * sorted.length)-1] : null;
+    const predict = fit(rows), capacity = rows[0].capacity;
+    const slots = DAYS.map((_,day) => HOURS.map(hour => {
+      const prediction = predict(day,hour);
+      const free = prediction.occupied === null ? null : capacity-prediction.occupied;
+      return {day,hour,count:prediction.count,free,
+        cautious:free === null || error80 === null ? null : Math.max(0,Math.floor(free-error80))};
+    }));
+    const best = slots.flat().filter(s => s.cautious !== null).sort((a,b) =>
+      b.cautious-a.cautious || b.free-a.free || a.day-b.day || a.hour-b.hour)[0] || null;
+    return {weeks:weeks.length, capacity, nextWeek:dateText(weeks.at(-1)+7*DAY), observations:rows.length,
+      evaluated:sorted.length, mae:sorted.length ? mean(residuals) : null,
+      baselineMae:sorted.length ? mean(baseline) : null,error80,slots,best};
+  }
+
+  function demo() {
+    const values = [[8,19,24,15],[12,23,25,17],[7,16,21,14],[10,19,22,13],[3,9,14,7]];
+    const lines = ["date,hour,occupied,capacity"];
+    const first = Date.UTC(2026,9,19);
+    for (let week=0;week<6;week++) for (let day=0;day<5;day++) HOURS.forEach((hour,index) => {
+      const variation = ((week*11+day*3+index*7)%5)-2;
+      lines.push([dateText(first+(week*7+day)*DAY),hour,values[day][index]+variation,30].join(","));
+    });
+    return lines.join("\n");
+  }
+  const api = {DAYS,HOURS,parse,fit,analyze,demo};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else window.LabQuiet = api;
+})();
+</script><script>"use strict";
+const L = window.LabQuiet;
+const el = id => document.getElementById(id);
+const n = value => value === null ? "—" : value.toFixed(1);
+const palette = ["#ecdcbc","#e8e1c9","#e9ead5","#dce8c4","#c5deb0","#9fc58d","#71a57a","#365f4c"];
+let csv = L.demo(), data, selection;
+
+function inspect(day, index, moveFocus=false) {
+  selection = [day,index];
+  const slot = data.slots[day][index];
+  for (const button of el("slots").querySelectorAll("button")) {
+    const current = button.dataset.key === day + "-" + index;
+    button.classList.toggle("selected",current);
+    button.setAttribute("aria-pressed",String(current));
+    if (moveFocus && current) button.focus();
+  }
+  el("selected").textContent = L.DAYS[day] + " · " + String(slot.hour).padStart(2,"0") + ":00";
+  el("free").textContent = n(slot.free);
+  el("unit").textContent = slot.free === null ? "Estimate withheld" : "expected open seats of " + data.capacity;
+  el("fill").style.width = (slot.free === null ? 0 : 100 * slot.free/data.capacity) + "%";
+  el("support").textContent = slot.count;
+  el("cautious").textContent = slot.cautious === null ? "Unavailable" : slot.cautious + " seats";
+  el("reason").textContent = slot.free === null ? "Three prior observations are needed for this weekday and hour." :
+    slot.cautious === null ? "The allowance needs 20 scored observations across prior weeks." :
+    (slot === data.best ? "Highest cautious estimate this week. " : "") +
+    "The allowance uses past errors. Actual availability can change.";
+}
+
+function render(input, source) {
+  const candidate = L.analyze(L.parse(input));
+  csv=input; data=candidate;
+  el("period").textContent="Forecast week of " + data.nextWeek;
+  el("dataset").textContent=source + " · " + data.observations + " counts";
+  el("capacity").textContent=data.capacity+" seats";
+  el("evaluation").textContent=data.evaluated+" later observations scored across "+data.weeks+" recorded weeks.";
+  el("mae").textContent=n(data.mae); el("baseline").textContent=n(data.baselineMae);
+  const tbody=el("slots");tbody.replaceChildren();
+  L.HOURS.forEach((hour, index) => {
+    const tr=document.createElement("tr"), th=document.createElement("th");
+    th.scope="row";th.textContent=String(hour).padStart(2,"0")+":00";tr.append(th);
+    data.slots.forEach((daySlots,day) => {
+      const slot=daySlots[index], td=document.createElement("td"), b=document.createElement("button");
+      b.className="slot";b.dataset.key=day+"-"+index;b.textContent=n(slot.free);
+      b.setAttribute("aria-label",L.DAYS[day]+" "+hour+":00, "+(slot.free===null?"insufficient counts":n(slot.free)+" expected open seats"));
+      if (slot.free!==null) {
+        const band=Math.min(palette.length-1, Math.floor(slot.free/data.capacity*palette.length));
+        b.style.backgroundColor=palette[band];
+        if (band===palette.length-1) b.style.color="#fff";
+      }
+      b.addEventListener("click",()=>inspect(day,index));
+      b.addEventListener("keydown",event=>{
+        const change={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+        if (change) {event.preventDefault();inspect(Math.max(0,Math.min(4,day+change[0])),Math.max(0,Math.min(3,index+change[1])),true);}
+      });
+      td.append(b);tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  const first=data.best || data.slots.flat().find(s=>s.free!==null) || data.slots[0][0];
+  inspect(first.day,L.HOURS.indexOf(first.hour));
+}
+function discardEditor(){
+  el("csv").value="";
+  el("error").textContent="";
+}
+el("import").addEventListener("close",()=>{if(!el("import").open) discardEditor();});
+el("load").addEventListener("click",()=>{el("csv").value=csv;el("error").textContent="";el("import").showModal();});
+el("apply").addEventListener("click",()=>{
+  try {render(el("csv").value,"Local counts");discardEditor();el("import").close();}
+  catch(err) {el("error").textContent=err.message;}
+});
+el("demo").addEventListener("click",()=>{render(L.demo(),"Synthetic demo");discardEditor();el("import").close();});
+render(csv,"Synthetic demo");
+</script>
+</body></html>
